@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم عربية — Arabic Admin Dashboard</title>
+<meta name="description" content="قالب لوحة تحكم إدارية عربية RTL داكنة أنيقة: مؤشرات، رسوم بيانية، جداول قابلة للبحث والفرز.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">◆</span> لوحتي</div>
+    <nav>
+      <a href="#" class="nav-item active">نظرة عامة</a>
+      <a href="#orders" class="nav-item">الطلبات</a>
+      <a href="#products" class="nav-item">المنتجات</a>
+      <a href="#customers" class="nav-item">العملاء</a>
+      <a href="#reports" class="nav-item">التقارير</a>
+      <a href="#settings" class="nav-item">الإعدادات</a>
+    </nav>
+    <div class="sidebar-foot">قالب عرض تجريبي<br>البيانات توضيحية</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+      <h1>نظرة عامة</h1>
+      <div class="topbar-actions">
+        <input type="search" id="globalSearch" placeholder="ابحث في الطلبات…" aria-label="بحث">
+        <span class="avatar" title="عبد العليم الرفيد">ع</span>
+      </div>
+    </header>
+
+    <section class="kpis" aria-label="المؤشرات الرئيسية">
+      <article class="kpi"><span class="kpi-label">مبيعات اليوم</span><strong class="kpi-value" data-count="4820" data-prefix="$">0</strong><span class="kpi-delta up">▲ 12.4% عن أمس</span></article>
+      <article class="kpi"><span class="kpi-label">طلبات جديدة</span><strong class="kpi-value" data-count="137">0</strong><span class="kpi-delta up">▲ 8.1%</span></article>
+      <article class="kpi"><span class="kpi-label">عملاء نشطون</span><strong class="kpi-value" data-count="2941">0</strong><span class="kpi-delta up">▲ 3.6%</span></article>
+      <article class="kpi"><span class="kpi-label">متوسط قيمة الطلب</span><strong class="kpi-value" data-count="35" data-prefix="$">0</strong><span class="kpi-delta down">▼ 1.2%</span></article>
+    </section>
+
+    <section class="grid">
+      <article class="card wide">
+        <div class="card-head"><h2>المبيعات آخر ١٢ شهراً</h2><span class="badge">توضيحي</span></div>
+        <canvas id="salesChart" height="220" aria-label="رسم بياني للمبيعات"></canvas>
+      </article>
+      <article class="card">
+        <div class="card-head"><h2>المبيعات حسب القناة</h2></div>
+        <canvas id="channelChart" height="220" aria-label="رسم دائري للقنوات"></canvas>
+        <ul class="legend">
+          <li><i style="--c:#d4af37"></i>المتجر الإلكتروني</li>
+          <li><i style="--c:#2ecc71"></i>واتساب</li>
+          <li><i style="--c:#5dade2"></i>الفرع</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="card-head"><h2>طلبات الأسبوع</h2></div>
+        <canvas id="weekChart" height="220" aria-label="رسم أعمدة لطلبات الأسبوع"></canvas>
+      </article>
+      <article class="card wide" id="orders">
+        <div class="card-head">
+          <h2>أحدث الطلبات</h2>
+          <span class="hint">اضغط رأس العمود للفرز</span>
+        </div>
+        <div class="table-wrap">
+          <table id="ordersTable">
+            <thead><tr>
+              <th data-key="id">رقم الطلب ↕</th><th data-key="customer">العميل ↕</th>
+              <th data-key="city">المدينة ↕</th><th data-key="total">الإجمالي ↕</th><th data-key="status">الحالة ↕</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty" id="emptyMsg" hidden>لا توجد طلبات مطابقة لبحثك.</p>
+      </article>
+    </section>
+
+    <footer class="foot">
+      قالب لوحة تحكم عربية من <a href="https://github.com/alrfide" target="_blank" rel="noopener">عبد العليم الرفيد</a> —
+      <a href="https://app.ureed.com/profile/251260" target="_blank" rel="noopener">وظّفني على Ureed</a> ·
+      <a href="https://www.upwork.com/freelancers/~01c649544d95f430ce" target="_blank" rel="noopener">Upwork</a>
+    </footer>
+  </main>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
