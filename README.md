@@ -1,3 +1,26 @@
+<!-- cover-section:start -->
+<p align="center"><img src="docs/cover.png" alt="لوحة تحكم عربية — Arabic Admin Dashboard" width="100%"></p>
+
+## لوحة تحكم عربية — Arabic Admin Dashboard
+
+قالب لوحة تحكم إدارية عربية RTL بتصميم داكن أنيق وبلا مكتبات خارجية.
+
+### المشكلة
+بيانات العمل مبعثرة في جداول ولا صورة واضحة لاتخاذ القرار.
+
+### الحل
+مؤشرات ورسوم بيانية مرسومة على Canvas وجدول قابل للبحث والفرز في واجهة متجاوبة مع الهاتف.
+
+### أمثلة ومميزات
+- بطاقات مبيعات/طلبات/نمو، منحنى اتجاه، جدول طلبات بحالاتها.
+
+**التقنيات:** HTML/CSS/JS، Canvas، RTL كامل.
+
+> Arabic RTL admin dashboard template, elegant dark UI, hand-drawn Canvas charts, searchable/sortable table, mobile responsive, zero external libraries.
+
+---
+<!-- cover-section:end -->
+
 # لوحة تحكم عربية — Arabic Admin Dashboard
 
 قالب لوحة تحكم إدارية عربية كاملة الاتجاه (RTL) بتصميم داكن أنيق، بلا أي مكتبات خارجية:
