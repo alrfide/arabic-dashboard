@@ -7,6 +7,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);line-height:1.6}
 a{color:var(--gold);text-decoration:none}
+:where(a,button,input):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .layout{display:flex;min-height:100vh}
 
 /* Sidebar */
@@ -55,8 +56,11 @@ canvas{width:100%;display:block}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:520px}
 th,td{padding:11px 12px;text-align:start;border-bottom:1px solid var(--border)}
-th{color:var(--muted);font-size:.88rem;cursor:pointer;user-select:none;white-space:nowrap}
-th:hover{color:var(--gold)}
+th{color:var(--muted);font-size:.88rem;padding:0;white-space:nowrap}
+.sort-btn{display:block;width:100%;padding:11px 12px;border:0;background:none;color:inherit;
+  font:inherit;line-height:inherit;text-align:inherit;cursor:pointer;user-select:none}
+.sort-btn:hover{color:var(--gold)}
+.sort-btn:focus-visible{outline-offset:-3px}
 tbody tr:hover{background:var(--surface2)}
 .status{border-radius:20px;padding:2px 12px;font-size:.82rem;font-weight:700}
 .status.done{background:rgba(46,204,113,.15);color:var(--green)}

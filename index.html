@@ -24,7 +24,7 @@
 
   <main class="main">
     <header class="topbar">
-      <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+      <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
       <h1>نظرة عامة</h1>
       <div class="topbar-actions">
         <input type="search" id="globalSearch" placeholder="ابحث في الطلبات…" aria-label="بحث">
@@ -60,13 +60,16 @@
       <article class="card wide" id="orders">
         <div class="card-head">
           <h2>أحدث الطلبات</h2>
-          <span class="hint">اضغط رأس العمود للفرز</span>
+          <span class="hint">استخدم زر رأس العمود للفرز</span>
         </div>
         <div class="table-wrap">
           <table id="ordersTable">
             <thead><tr>
-              <th data-key="id">رقم الطلب ↕</th><th data-key="customer">العميل ↕</th>
-              <th data-key="city">المدينة ↕</th><th data-key="total">الإجمالي ↕</th><th data-key="status">الحالة ↕</th>
+              <th scope="col" data-key="id"><button class="sort-btn" type="button">رقم الطلب <span aria-hidden="true">↕</span></button></th>
+              <th scope="col" data-key="customer"><button class="sort-btn" type="button">العميل <span aria-hidden="true">↕</span></button></th>
+              <th scope="col" data-key="city"><button class="sort-btn" type="button">المدينة <span aria-hidden="true">↕</span></button></th>
+              <th scope="col" data-key="total"><button class="sort-btn" type="button">الإجمالي <span aria-hidden="true">↕</span></button></th>
+              <th scope="col" data-key="status"><button class="sort-btn" type="button">الحالة <span aria-hidden="true">↕</span></button></th>
             </tr></thead>
             <tbody></tbody>
           </table>
