@@ -3,6 +3,8 @@
 
 ## لوحة تحكم عربية — Arabic Admin Dashboard
 
+**▶ Live demo:** https://alrfide.github.io/arabic-dashboard/  ·  **Hire me:** https://contra.com/abdulaleem_alrfide_gvhbctkn
+
 قالب لوحة تحكم إدارية عربية RTL بتصميم داكن أنيق وبلا مكتبات خارجية.
 
 ### المشكلة
