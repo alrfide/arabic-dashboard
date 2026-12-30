@@ -122,6 +122,7 @@ addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setT
 /* ---------- Orders table: render, search, sort ---------- */
 const tbody = document.querySelector("#ordersTable tbody");
 const emptyMsg = document.getElementById("emptyMsg");
+const sortHeaders = [...document.querySelectorAll("#ordersTable th[data-key]")];
 let view = [...ORDERS], sortKey = null, sortAsc = true;
 
 function render() {
@@ -136,14 +137,17 @@ render();
 document.getElementById("globalSearch").addEventListener("input", e => {
   const q = e.target.value.trim();
   view = ORDERS.filter(o => !q || [o.id, o.customer, o.city, o.status].join(" ").includes(q));
+  sortHeaders.forEach(th => th.removeAttribute("aria-sort"));
   render();
 });
 
-document.querySelectorAll("#ordersTable th").forEach(th => {
-  th.addEventListener("click", () => {
+sortHeaders.forEach(th => {
+  th.querySelector(".sort-btn").addEventListener("click", () => {
     const key = th.dataset.key;
     sortAsc = sortKey === key ? !sortAsc : true;
     sortKey = key;
+    sortHeaders.forEach(header => header.removeAttribute("aria-sort"));
+    th.setAttribute("aria-sort", sortAsc ? "ascending" : "descending");
     view.sort((a, b) => {
       const r = typeof a[key] === "number" ? a[key] - b[key] : String(a[key]).localeCompare(String(b[key]), "ar");
       return sortAsc ? r : -r;
@@ -154,5 +158,38 @@ document.querySelectorAll("#ordersTable th").forEach(th => {
 
 /* ---------- Mobile sidebar ---------- */
 const sidebar = document.getElementById("sidebar");
-document.getElementById("menuBtn").addEventListener("click", () => sidebar.classList.toggle("open"));
-sidebar.addEventListener("click", e => { if (e.target.classList.contains("nav-item")) sidebar.classList.remove("open"); });
+const menuBtn = document.getElementById("menuBtn");
+const mobileSidebar = matchMedia("(max-width: 720px)");
+
+function syncSidebar() {
+  const open = mobileSidebar.matches && sidebar.classList.contains("open");
+  sidebar.inert = mobileSidebar.matches && !open;
+  menuBtn.setAttribute("aria-expanded", String(open));
+}
+
+function closeSidebar() {
+  if (mobileSidebar.matches && sidebar.contains(document.activeElement)) menuBtn.focus();
+  sidebar.classList.remove("open");
+  syncSidebar();
+}
+
+menuBtn.addEventListener("click", event => {
+  if (sidebar.classList.contains("open")) {
+    closeSidebar();
+  } else {
+    sidebar.classList.add("open");
+    syncSidebar();
+    if (event.detail === 0) sidebar.querySelector(".nav-item").focus();
+  }
+});
+sidebar.addEventListener("click", event => {
+  if (event.target.classList.contains("nav-item")) closeSidebar();
+});
+[sidebar, menuBtn].forEach(element => element.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") {
+    event.preventDefault();
+    closeSidebar();
+  }
+}));
+mobileSidebar.addEventListener("change", syncSidebar);
+syncSidebar();
